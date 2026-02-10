@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <title>🎂 生日祝福轉盤</title>
+  <style>
+    body {
+      font-family: "Noto Sans TC", sans-serif;
+      background: linear-gradient(135deg, #ffe0e9, #fff6cc);
+      text-align: center;
+      padding: 20px;
+    }
+    h1 { font-size: 28px; }
+    input, textarea {
+      width: 90%;
+      max-width: 400px;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 10px;
+      border: none;
+    }
+    button {
+      padding: 10px 20px;
+      border-radius: 20px;
+      border: none;
+      background: #ff7a9e;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .card {
+      background: white;
+      border-radius: 15px;
+      padding: 20px;
+      margin-top: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>🎉 生日祝福轉盤 🎉</h1>
+<p>大家一起留下祝福，讓壽星一則一則抽 ❤️</p>
+
+<input id="name" placeholder="你的名字">
+<textarea id="message" placeholder="想對他說的祝福 💌"></textarea>
+<br>
+<button onclick="addWish()">送出祝福</button>
+
+<div class="card">
+  <h2>🎡 抽一則祝福</h2>
+  <button onclick="spin()">轉盤開始！</button>
+  <p id="result" style="margin-top:15px;font-size:18px;"></p>
+</div>
+
+<script>
+  let wishes = [];
+
+  function addWish() {
+    const name = document.getElementById("name").value;
+    const msg = document.getElementById("message").value;
+    if (!name || !msg) {
+      alert("名字和祝福都要寫喔！");
+      return;
+    }
+    wishes.push(`💌 ${msg} —— ${name}`);
+    document.getElementById("name").value = "";
+    document.getElementById("message").value = "";
+    alert("祝福已送出！等壽星來抽 🎉");
+  }
+
+  function spin() {
+    if (wishes.length === 0) {
+      alert("還沒有祝福喔～");
+      return;
+    }
+    const pick = wishes[Math.floor(Math.random() * wishes.length)];
+    document.getElementById("result").innerText = pick;
+  }
+</script>
+
+</body>
+</html>
